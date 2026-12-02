@@ -3892,11 +3892,11 @@
     }
   ],
   "_run": {
-    "started_at": "2026-12-02T16:34:26Z",
-    "duration_s": 1.71,
+    "started_at": "2026-12-02T16:40:51Z",
+    "duration_s": 1.83,
     "python": "3.13.18",
     "platform": "Windows-11-10.0.26200-SP0",
-    "command": "build_notes.py --input tests\\sample_case --output examples\\sample_output"
+    "command": "build_notes.py --input tests\\sample_case --work execution\\work --output examples\\sample_output"
   },
   "artifacts": [
     "result.json",

@@ -107,7 +107,7 @@ def main() -> int:
         "duration_s": round(time.time() - started, 2),
         "python": sys.version.split()[0],
         "platform": platform.platform(),
-        "command": "build_notes.py --input %s --output %s" % (args.input, args.output),
+        "command": "build_notes.py --input %s --work %s --output %s" % (args.input, args.work, args.output),
     }
     result["artifacts"] = [
         "result.json", "notes.md", "paper_card.json", "sections.json",

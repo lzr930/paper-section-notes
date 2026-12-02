@@ -123,6 +123,24 @@ class NotesBuilderTests(unittest.TestCase):
         self.assertEqual(sec["summary"], "The parser recovers most paragraphs correctly.")
         self.assertTrue(sec["evidence"])
 
+    def test_dict_contract_fields_and_aliases(self) -> None:
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        from notes import resolve_contract
+        result = {
+            "case_id": "x",
+            "status": "success",
+            "paper_card": {"title": "T"},
+            "sections": [{"section_id": "s1"}],
+            "knowledge_points": [],
+            "notes_markdown": "# T",
+            "evidence": [],
+        }
+        out = resolve_contract(result, {"output_contract": {"fields": ["section_notes", "notes", "unknown_field"]}})
+        self.assertEqual(out["section_notes"], out["sections"])
+        self.assertEqual(out["notes"], out["notes_markdown"])
+        self.assertIsNone(out["unknown_field"])
+        self.assertEqual(out["_contract_resolution"]["unresolved"], ["unknown_field"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

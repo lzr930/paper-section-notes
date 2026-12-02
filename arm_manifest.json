@@ -52,7 +52,7 @@
         "path": "examples/sample_output/result.example.json",
         "type": "data",
         "format": "json",
-        "checksum_sha256": "5dc1538ce0aeeda38e7dc9b61222e4ff1a7d1a158fd3989404fba0f40bd1c55b"
+        "checksum_sha256": "6fd1b986bc0dd258df809572693c9fb6e75215f83dcee8508b062f9162b6a03e"
       },
       {
         "id": "notes-md",

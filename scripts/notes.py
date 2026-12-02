@@ -585,7 +585,19 @@ def resolve_contract(result: Dict[str, Any], case: Dict[str, Any]) -> Dict[str, 
                 if name:
                     fields.append(str(name))
     elif isinstance(raw, dict):
-        fields = [str(k) for k in raw.keys()]
+        nested = raw.get("fields")
+        if isinstance(nested, list):
+            for item in nested:
+                if isinstance(item, str):
+                    fields.append(item)
+                elif isinstance(item, dict):
+                    name = item.get("name") or item.get("key") or item.get("field")
+                    if name:
+                        fields.append(str(name))
+        elif isinstance(nested, dict):
+            fields = [str(k) for k in nested.keys()]
+        else:
+            fields = [str(k) for k in raw.keys() if k not in ("description", "notes")]
     alias = {
         "paper_card": ["paper_card", "papercard", "card", "论文卡片"],
         "sections": ["sections", "section_notes", "section_summaries", "章节笔记"],
@@ -598,18 +610,21 @@ def resolve_contract(result: Dict[str, Any], case: Dict[str, Any]) -> Dict[str, 
         "figures": ["figures", "图表"],
         "tables": ["tables", "表格"],
     }
-    normalized = {re.sub(r"\s+", "_", f.strip().lower()): f for f in fields}
+    # Resolve every requested field through its canonical name, then write the
+    # requested spelling back so a consumer can read the exact key it asked for.
     unresolved: List[str] = []
-    for name, value in alias.items():
-        for candidate in [name] + value:
-            key = re.sub(r"\s+", "_", candidate.lower())
-            if key in normalized or candidate in fields:
-                result[name] = result.get(name, result.get(value[0]))
-                break
-    known = set(alias) | {x for vals in alias.values() for x in vals}
     for original in fields:
         key = re.sub(r"\s+", "_", original.strip().lower())
-        if key not in {re.sub(r"\s+", "_", k.lower()) for k in known} and original not in result:
+        canonical = None
+        for name, names in alias.items():
+            if key == name or key in {re.sub(r"\s+", "_", n.lower()) for n in names}:
+                canonical = name
+                break
+        if canonical and canonical in result:
+            result[original] = result[canonical]
+        elif original in result:
+            continue
+        else:
             result[original] = None
             unresolved.append(original)
     result["_contract_resolution"] = {"fields": fields, "unresolved": unresolved}

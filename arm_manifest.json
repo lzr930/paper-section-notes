@@ -76,13 +76,6 @@
         "checksum_sha256": "e7beb8cf0425ba5d206da1c59b6e92525b68977fd65a657ea6e808179c1312e5"
       },
       {
-        "id": "result-sample",
-        "path": "execution/results/result.json",
-        "type": "data",
-        "format": "json",
-        "checksum_sha256": "5dc1538ce0aeeda38e7dc9b61222e4ff1a7d1a158fd3989404fba0f40bd1c55b"
-      },
-      {
         "id": "benchmark-json",
         "path": "benchmark/results.json",
         "type": "data",
@@ -161,13 +154,5 @@
   },
   "characterization": {
     "path": "characterization.json"
-  },
-  "data_sources": [
-    {
-      "name": "Synthetic two-column research fixture",
-      "path": "tests/sample_case/paper.pdf",
-      "license": "CC0-1.0",
-      "size_bytes": 7464
-    }
-  ]
+  }
 }

@@ -1,0 +1,40 @@
+{
+  "case_id": "sample-001",
+  "status": "success",
+  "source": {
+    "pdf": "paper.pdf",
+    "sha256": "8407ea3370a26525e662b57eb5c2dd668a66610b8bc5ebc6bd2a58401f80c34e",
+    "pages": 3,
+    "backend": "pymupdf"
+  },
+  "qa": {
+    "section_count": 8,
+    "sections_with_summary": 8,
+    "sections_with_evidence": 8,
+    "knowledge_point_count": 15,
+    "missing_key_fields": [],
+    "anchors_valid": true,
+    "warnings": [
+      "limitations were not explicitly stated"
+    ]
+  },
+  "contract": {
+    "fields": [
+      "case_id",
+      "status",
+      "paper_card",
+      "sections",
+      "knowledge_points",
+      "notes_markdown",
+      "evidence",
+      "uncertainty"
+    ],
+    "unresolved": []
+  },
+  "sample_metrics": {
+    "sections": 8,
+    "sections_with_evidence": 8,
+    "knowledge_points": 15,
+    "evidence_anchors": 11
+  }
+}

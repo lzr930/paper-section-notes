@@ -1,1 +1,2 @@
 {"status": "success", "pages": 3, "sections": 8, "sections_with_evidence": 8, "knowledge_points": 15, "missing_key_fields": [], "out": "examples\\sample_output"}
+self-check: 8/8 sections with evidence; 15 knowledge points

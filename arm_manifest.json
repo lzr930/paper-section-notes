@@ -87,7 +87,7 @@
         "path": "execution/run.log",
         "type": "log",
         "format": "txt",
-        "checksum_sha256": "97dfbf26b4113764050183f9c82248be40ecfb75fe288fc9d0137f89bfef1936"
+        "checksum_sha256": "eb429786d1971abd4ca4228948a6c0f2c8ba3942f113ecf978bc1dc22989324f"
       }
     ]
   },
@@ -144,7 +144,6 @@
     }
   ],
   "handoff": {
-    "status": "complete",
     "next_suggestion": "Run the Skill on the three fixed review cases; check qa.warnings for absent fields and confirm every section anchor points to the expected page.",
     "next_owner_hint": {
       "modality": "execution",

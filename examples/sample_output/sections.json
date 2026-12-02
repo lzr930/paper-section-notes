@@ -1,0 +1,688 @@
+[
+  {
+    "section_id": "sec01",
+    "title": "Abstract",
+    "level": 1,
+    "path": "1",
+    "role": "abstract",
+    "page_start": 1,
+    "page_end": 1,
+    "summary": "We describe a parser that reconstructs reading order in two-column papers. The method detects column gutters from line geometry, keeps full-width elements as band boundaries, and rebuilds tables with merged header cells. On a test set of 120 articles it recovered 97.4% of paragraphs in the correct order. Keywords: reading order; table extraction; PDF; layout analysis",
+    "key_points": [
+      {
+        "text": "We describe a parser that reconstructs reading order in two-column papers.",
+        "evidence": [
+          {
+            "seg_id": "S006",
+            "block_id": "p1-b0002",
+            "page": 1,
+            "bbox": [
+              60.0,
+              184.31,
+              511.23,
+              233.33
+            ],
+            "section_id": "sec01",
+            "quote": "We describe a parser that reconstructs reading order in two-column papers."
+          }
+        ]
+      },
+      {
+        "text": "The method detects column gutters from line geometry, keeps full-width elements as band boundaries, and rebuilds tables with merged header cells.",
+        "evidence": [
+          {
+            "seg_id": "S006",
+            "block_id": "p1-b0002",
+            "page": 1,
+            "bbox": [
+              60.0,
+              184.31,
+              511.23,
+              233.33
+            ],
+            "section_id": "sec01",
+            "quote": "The method detects column gutters from line geometry, keeps full-width elements as band boundaries, and rebuilds tables with merged header cells."
+          }
+        ]
+      },
+      {
+        "text": "On a test set of 120 articles it recovered 97.4% of paragraphs in the correct order.",
+        "evidence": [
+          {
+            "seg_id": "S006",
+            "block_id": "p1-b0002",
+            "page": 1,
+            "bbox": [
+              60.0,
+              184.31,
+              511.23,
+              233.33
+            ],
+            "section_id": "sec01",
+            "quote": "On a test set of 120 articles it recovered 97.4% of paragraphs in the correct order."
+          }
+        ]
+      },
+      {
+        "text": "Keywords: reading order; table extraction; PDF; layout analysis",
+        "evidence": [
+          {
+            "seg_id": "S006",
+            "block_id": "p1-b0002",
+            "page": 1,
+            "bbox": [
+              60.0,
+              184.31,
+              511.23,
+              233.33
+            ],
+            "section_id": "sec01",
+            "quote": "Keywords: reading order; table extraction; PDF; layout analysis"
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "seg_id": "S006",
+        "block_id": "p1-b0002",
+        "page": 1,
+        "bbox": [
+          60.0,
+          184.31,
+          511.23,
+          233.33
+        ],
+        "section_id": "sec01",
+        "quote": "We describe a parser that reconstructs reading order in two-column papers."
+      }
+    ]
+  },
+  {
+    "section_id": "sec02",
+    "title": "1 Introduction",
+    "level": 1,
+    "path": "1",
+    "role": "introduction",
+    "page_start": 1,
+    "page_end": 1,
+    "summary": "Scientific articles are usually typeset in two columns. A naive text extractor reads the content stream, which interleaves the columns line by line, so the resulting sentences are scrambled. The problem is not typographic but structural: the order of the words on the page differs from the order in the file.",
+    "key_points": [
+      {
+        "text": "Scientific articles are usually typeset in two columns.",
+        "evidence": [
+          {
+            "seg_id": "S008",
+            "block_id": "p1-b0008",
+            "page": 1,
+            "bbox": [
+              60.0,
+              260.3,
+              276.34,
+              332.97
+            ],
+            "section_id": "sec02",
+            "quote": "Scientific articles are usually typeset in two columns."
+          }
+        ]
+      },
+      {
+        "text": "A naive text extractor reads the content stream, which interleaves the columns line by line, so the resulting sentences are scrambled.",
+        "evidence": [
+          {
+            "seg_id": "S008",
+            "block_id": "p1-b0008",
+            "page": 1,
+            "bbox": [
+              60.0,
+              260.3,
+              276.34,
+              332.97
+            ],
+            "section_id": "sec02",
+            "quote": "A naive text extractor reads the content stream, which interleaves the columns line by line, so the resulting sentences are scrambled."
+          }
+        ]
+      },
+      {
+        "text": "The problem is not typographic but structural: the order of the words on the page differs from the order in the file.",
+        "evidence": [
+          {
+            "seg_id": "S008",
+            "block_id": "p1-b0008",
+            "page": 1,
+            "bbox": [
+              60.0,
+              260.3,
+              276.34,
+              332.97
+            ],
+            "section_id": "sec02",
+            "quote": "The problem is not typographic but structural: the order of the words on the page differs from the order in the file."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "seg_id": "S008",
+        "block_id": "p1-b0008",
+        "page": 1,
+        "bbox": [
+          60.0,
+          260.3,
+          276.34,
+          332.97
+        ],
+        "section_id": "sec02",
+        "quote": "Scientific articles are usually typeset in two columns."
+      }
+    ]
+  },
+  {
+    "section_id": "sec03",
+    "title": "1.1 Why geometry matters",
+    "level": 2,
+    "path": "1.1",
+    "role": "other",
+    "page_start": 1,
+    "page_end": 1,
+    "summary": "A line belongs to a column because of where it sits, not because of when it was written. Once every line has a box, a gutter is a vertical strip that no narrow line crosses. Full-width titles and spanning figures interrupt the columns and therefore delimit reading bands.",
+    "key_points": [
+      {
+        "text": "A line belongs to a column because of where it sits, not because of when it was written.",
+        "evidence": [
+          {
+            "seg_id": "S010",
+            "block_id": "p1-b0010",
+            "page": 1,
+            "bbox": [
+              60.0,
+              350.8,
+              286.15,
+              411.47
+            ],
+            "section_id": "sec03",
+            "quote": "A line belongs to a column because of where it sits, not because of when it was written."
+          }
+        ]
+      },
+      {
+        "text": "Once every line has a box, a gutter is a vertical strip that no narrow line crosses.",
+        "evidence": [
+          {
+            "seg_id": "S010",
+            "block_id": "p1-b0010",
+            "page": 1,
+            "bbox": [
+              60.0,
+              350.8,
+              286.15,
+              411.47
+            ],
+            "section_id": "sec03",
+            "quote": "Once every line has a box, a gutter is a vertical strip that no narrow line crosses."
+          }
+        ]
+      },
+      {
+        "text": "Full-width titles and spanning figures interrupt the columns and therefore delimit reading bands.",
+        "evidence": [
+          {
+            "seg_id": "S010",
+            "block_id": "p1-b0010",
+            "page": 1,
+            "bbox": [
+              60.0,
+              350.8,
+              286.15,
+              411.47
+            ],
+            "section_id": "sec03",
+            "quote": "Full-width titles and spanning figures interrupt the columns and therefore delimit reading bands."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "seg_id": "S010",
+        "block_id": "p1-b0010",
+        "page": 1,
+        "bbox": [
+          60.0,
+          350.8,
+          286.15,
+          411.47
+        ],
+        "section_id": "sec03",
+        "quote": "A line belongs to a column because of where it sits, not because of when it was written."
+      }
+    ]
+  },
+  {
+    "section_id": "sec04",
+    "title": "2 Method",
+    "level": 1,
+    "path": "2",
+    "role": "method",
+    "page_start": 1,
+    "page_end": 1,
+    "summary": "The pipeline has three stages. First, text lines and their bounding boxes are extracted. Second, gutters are found by projecting narrow lines onto the x axis. Third, paragraphs are assembled inside each column and ordered band by band.",
+    "key_points": [
+      {
+        "text": "The pipeline has three stages.",
+        "evidence": [
+          {
+            "seg_id": "S014",
+            "block_id": "p1-b0016",
+            "page": 1,
+            "bbox": [
+              308.64,
+              377.39,
+              533.95,
+              438.06
+            ],
+            "section_id": "sec04",
+            "quote": "The pipeline has three stages."
+          }
+        ]
+      },
+      {
+        "text": "First, text lines and their bounding boxes are extracted.",
+        "evidence": [
+          {
+            "seg_id": "S014",
+            "block_id": "p1-b0016",
+            "page": 1,
+            "bbox": [
+              308.64,
+              377.39,
+              533.95,
+              438.06
+            ],
+            "section_id": "sec04",
+            "quote": "First, text lines and their bounding boxes are extracted."
+          }
+        ]
+      },
+      {
+        "text": "Second, gutters are found by projecting narrow lines onto the x axis.",
+        "evidence": [
+          {
+            "seg_id": "S014",
+            "block_id": "p1-b0016",
+            "page": 1,
+            "bbox": [
+              308.64,
+              377.39,
+              533.95,
+              438.06
+            ],
+            "section_id": "sec04",
+            "quote": "Second, gutters are found by projecting narrow lines onto the x axis."
+          }
+        ]
+      },
+      {
+        "text": "Third, paragraphs are assembled inside each column and ordered band by band.",
+        "evidence": [
+          {
+            "seg_id": "S014",
+            "block_id": "p1-b0016",
+            "page": 1,
+            "bbox": [
+              308.64,
+              377.39,
+              533.95,
+              438.06
+            ],
+            "section_id": "sec04",
+            "quote": "Third, paragraphs are assembled inside each column and ordered band by band."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "seg_id": "S014",
+        "block_id": "p1-b0016",
+        "page": 1,
+        "bbox": [
+          308.64,
+          377.39,
+          533.95,
+          438.06
+        ],
+        "section_id": "sec04",
+        "quote": "The pipeline has three stages."
+      }
+    ]
+  },
+  {
+    "section_id": "sec05",
+    "title": "2.1 Table reconstruction",
+    "level": 2,
+    "path": "2.1",
+    "role": "other",
+    "page_start": 2,
+    "page_end": 2,
+    "summary": "Ruling lines give the grid. The parser stores the span explicitly rather than duplicating the text, so the Markdown and HTML views agree with the page. Header rows are detected from ruling geometry and from the absence of numeric values in the first row. The control group mean is 12.4.",
+    "key_points": [
+      {
+        "text": "Ruling lines give the grid.",
+        "evidence": [
+          {
+            "seg_id": "S021",
+            "block_id": "p2-b0001",
+            "page": 2,
+            "bbox": [
+              60.0,
+              75.5,
+              286.39,
+              124.17
+            ],
+            "section_id": "sec05",
+            "quote": "Ruling lines give the grid."
+          }
+        ]
+      },
+      {
+        "text": "The parser stores the span explicitly rather than duplicating the text, so the Markdown and HTML views agree with the page.",
+        "evidence": [
+          {
+            "seg_id": "S021",
+            "block_id": "p2-b0001",
+            "page": 2,
+            "bbox": [
+              60.0,
+              75.5,
+              286.39,
+              124.17
+            ],
+            "section_id": "sec05",
+            "quote": "The parser stores the span explicitly rather than duplicating the text, so the Markdown and HTML views agree with the page."
+          }
+        ]
+      },
+      {
+        "text": "Header rows are detected from ruling geometry and from the absence of numeric values in the first row.",
+        "evidence": [
+          {
+            "seg_id": "S022",
+            "block_id": "p2-b0002",
+            "page": 2,
+            "bbox": [
+              60.0,
+              129.5,
+              279.23,
+              178.17
+            ],
+            "section_id": "sec05",
+            "quote": "Header rows are detected from ruling geometry and from the absence of numeric values in the first row."
+          }
+        ]
+      },
+      {
+        "text": "The control group mean is 12.4.",
+        "evidence": [
+          {
+            "seg_id": "S024",
+            "block_id": "p2-b0004",
+            "page": 2,
+            "bbox": [
+              60.0,
+              441.89,
+              279.52,
+              478.56
+            ],
+            "section_id": "sec05",
+            "quote": "The control group mean is 12.4."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "seg_id": "S021",
+        "block_id": "p2-b0001",
+        "page": 2,
+        "bbox": [
+          60.0,
+          75.5,
+          286.39,
+          124.17
+        ],
+        "section_id": "sec05",
+        "quote": "Ruling lines give the grid."
+      },
+      {
+        "seg_id": "S022",
+        "block_id": "p2-b0002",
+        "page": 2,
+        "bbox": [
+          60.0,
+          129.5,
+          279.23,
+          178.17
+        ],
+        "section_id": "sec05",
+        "quote": "Header rows are detected from ruling geometry and from the absence of numeric values in the first row."
+      },
+      {
+        "seg_id": "S024",
+        "block_id": "p2-b0004",
+        "page": 2,
+        "bbox": [
+          60.0,
+          441.89,
+          279.52,
+          478.56
+        ],
+        "section_id": "sec05",
+        "quote": "The control group mean is 12.4."
+      }
+    ]
+  },
+  {
+    "section_id": "sec06",
+    "title": "2.2 Formula handling",
+    "level": 2,
+    "path": "2.2",
+    "role": "other",
+    "page_start": 2,
+    "page_end": 2,
+    "summary": "Display formulas are recognised by their isolation, their centring and their equation number. Superscripts and subscripts are rebuilt from span offsets. Here sigma is the stress, F the applied force and A the cross-sectional area. The equation number is kept as a field, not as part of the formula text.",
+    "key_points": [
+      {
+        "text": "Display formulas are recognised by their isolation, their centring and their equation number.",
+        "evidence": [
+          {
+            "seg_id": "S026",
+            "block_id": "p2-b0006",
+            "page": 2,
+            "bbox": [
+              60.0,
+              496.39,
+              272.14,
+              533.06
+            ],
+            "section_id": "sec06",
+            "quote": "Display formulas are recognised by their isolation, their centring and their equation number."
+          }
+        ]
+      },
+      {
+        "text": "Superscripts and subscripts are rebuilt from span offsets.",
+        "evidence": [
+          {
+            "seg_id": "S026",
+            "block_id": "p2-b0006",
+            "page": 2,
+            "bbox": [
+              60.0,
+              496.39,
+              272.14,
+              533.06
+            ],
+            "section_id": "sec06",
+            "quote": "Superscripts and subscripts are rebuilt from span offsets."
+          }
+        ]
+      },
+      {
+        "text": "Here sigma is the stress, F the applied force and A the cross-sectional area.",
+        "evidence": [
+          {
+            "seg_id": "S027",
+            "block_id": "p2-b0008",
+            "page": 2,
+            "bbox": [
+              308.64,
+              574.39,
+              513.9,
+              611.06
+            ],
+            "section_id": "sec06",
+            "quote": "Here sigma is the stress, F the applied force and A the cross-sectional area."
+          }
+        ]
+      },
+      {
+        "text": "The equation number is kept as a field, not as part of the formula text.",
+        "evidence": [
+          {
+            "seg_id": "S027",
+            "block_id": "p2-b0008",
+            "page": 2,
+            "bbox": [
+              308.64,
+              574.39,
+              513.9,
+              611.06
+            ],
+            "section_id": "sec06",
+            "quote": "The equation number is kept as a field, not as part of the formula text."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "seg_id": "S026",
+        "block_id": "p2-b0006",
+        "page": 2,
+        "bbox": [
+          60.0,
+          496.39,
+          272.14,
+          533.06
+        ],
+        "section_id": "sec06",
+        "quote": "Display formulas are recognised by their isolation, their centring and their equation number."
+      },
+      {
+        "seg_id": "S027",
+        "block_id": "p2-b0008",
+        "page": 2,
+        "bbox": [
+          308.64,
+          574.39,
+          513.9,
+          611.06
+        ],
+        "section_id": "sec06",
+        "quote": "Here sigma is the stress, F the applied force and A the cross-sectional area."
+      }
+    ]
+  },
+  {
+    "section_id": "sec07",
+    "title": "3 Results",
+    "level": 1,
+    "path": "3",
+    "role": "results",
+    "page_start": 2,
+    "page_end": 3,
+    "summary": "Across the 120 articles, 97.4% of paragraphs were placed in the correct order. The remaining errors were concentrated in pages with a spanning figure and a short heading in the gutter.",
+    "key_points": [
+      {
+        "text": "Across the 120 articles, 97.4% of paragraphs were placed in the correct order.",
+        "evidence": [
+          {
+            "seg_id": "S029",
+            "block_id": "p2-b0010",
+            "page": 2,
+            "bbox": [
+              308.64,
+              629.89,
+              527.07,
+              678.56
+            ],
+            "section_id": "sec07",
+            "quote": "Across the 120 articles, 97.4% of paragraphs were placed in the correct order."
+          }
+        ]
+      },
+      {
+        "text": "The remaining errors were concentrated in pages with a spanning figure and a short heading in the gutter.",
+        "evidence": [
+          {
+            "seg_id": "S029",
+            "block_id": "p2-b0010",
+            "page": 2,
+            "bbox": [
+              308.64,
+              629.89,
+              527.07,
+              678.56
+            ],
+            "section_id": "sec07",
+            "quote": "The remaining errors were concentrated in pages with a spanning figure and a short heading in the gutter."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "seg_id": "S029",
+        "block_id": "p2-b0010",
+        "page": 2,
+        "bbox": [
+          308.64,
+          629.89,
+          527.07,
+          678.56
+        ],
+        "section_id": "sec07",
+        "quote": "Across the 120 articles, 97.4% of paragraphs were placed in the correct order."
+      }
+    ]
+  },
+  {
+    "section_id": "sec08",
+    "title": "References",
+    "level": 1,
+    "path": "5",
+    "role": "references",
+    "page_start": 3,
+    "page_end": 3,
+    "summary": "Reference list: 6 entries; bibliographic details are preserved in the parsed document.",
+    "key_points": [],
+    "evidence": [
+      {
+        "seg_id": "S031",
+        "block_id": "p3-b0001",
+        "page": 3,
+        "bbox": [
+          60.0,
+          76.65,
+          482.5,
+          98.06
+        ],
+        "section_id": "sec08",
+        "quote": "[1] Smith, J. and Doe, A. (2024). Reading order recovery for two-column PDFs. Journal of Document Analysis, 12(3), 44-59. doi:10.1234/jda.2024.0044"
+      }
+    ]
+  }
+]

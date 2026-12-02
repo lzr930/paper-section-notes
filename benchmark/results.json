@@ -1,0 +1,79 @@
+{
+  "generated_by": "benchmark/run_benchmark.py",
+  "case_count": 3,
+  "success": 2,
+  "partial": 1,
+  "failed": 0,
+  "mean_anchor_coverage": 1.0,
+  "mean_quote_fidelity": 1.0,
+  "mean_paper_card_field_coverage": 0.5833,
+  "cases": [
+    {
+      "case": "single_column",
+      "case_id": "bench-single",
+      "status": "partial",
+      "exit_code": 0,
+      "pages": 1,
+      "sections": 0,
+      "sections_with_evidence": 0,
+      "knowledge_points": 2,
+      "missing_key_fields": [
+        "data",
+        "findings"
+      ],
+      "anchor_coverage": 1.0,
+      "quote_fidelity": 1.0,
+      "section_order_matches_outline": true,
+      "paper_card_field_coverage": 0.5,
+      "warnings": [
+        "no sections were detected",
+        "data was not explicitly reported",
+        "findings was not explicitly reported",
+        "limitations were not explicitly stated"
+      ]
+    },
+    {
+      "case": "three_column",
+      "case_id": "bench-three",
+      "status": "success",
+      "exit_code": 0,
+      "pages": 2,
+      "sections": 6,
+      "sections_with_evidence": 6,
+      "knowledge_points": 1,
+      "missing_key_fields": [
+        "data",
+        "methods",
+        "findings"
+      ],
+      "anchor_coverage": 1.0,
+      "quote_fidelity": 1.0,
+      "section_order_matches_outline": true,
+      "paper_card_field_coverage": 0.25,
+      "warnings": [
+        "data was not explicitly reported",
+        "methods was not explicitly reported",
+        "findings was not explicitly reported",
+        "limitations were not explicitly stated"
+      ]
+    },
+    {
+      "case": "two_column",
+      "case_id": "bench-two",
+      "status": "success",
+      "exit_code": 0,
+      "pages": 3,
+      "sections": 8,
+      "sections_with_evidence": 8,
+      "knowledge_points": 15,
+      "missing_key_fields": [],
+      "anchor_coverage": 1.0,
+      "quote_fidelity": 1.0,
+      "section_order_matches_outline": true,
+      "paper_card_field_coverage": 1.0,
+      "warnings": [
+        "limitations were not explicitly stated"
+      ]
+    }
+  ]
+}

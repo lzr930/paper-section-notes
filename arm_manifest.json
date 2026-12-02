@@ -1,0 +1,173 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "title": "Paper Notes Skill (阅读10｜文献总结与结构化笔记)",
+    "challenge_id": "product-arena-06-6d8cf72b",
+    "target_claims": [
+      "Paper card and section notes follow the paper's own section order",
+      "Every key note returns to a page, bbox, segment and section",
+      "Missing fields are explicit and never fabricated",
+      "Notes are retrievable, comparable and reusable by another agent"
+    ]
+  },
+  "entrypoint": "scripts/build_notes.py",
+  "entrypoint_args": [
+    "--input",
+    "/input",
+    "--work",
+    "/app/work",
+    "--output",
+    "/app/output"
+  ],
+  "agents_used": [
+    {
+      "agent_id": "doubao-main",
+      "role": "author, runner and packager"
+    }
+  ],
+  "skills_used": [
+    {
+      "skill_id": "paper-notes",
+      "version": "1.0.0"
+    }
+  ],
+  "environment": {
+    "python_version": "3.9+",
+    "dependencies": "requirements.txt",
+    "extra_packages": [
+      "rapidocr-onnxruntime (optional OCR)"
+    ],
+    "estimated_runtime_minutes": 1.0,
+    "gpu_required": false
+  },
+  "execution": {
+    "ran_at": "2026-12-02T16:34:26Z",
+    "ran_by": "agent:doubao-main",
+    "wall_time_s": 12.0,
+    "exit_code": 0,
+    "log_path": "execution/run.log",
+    "artifacts": [
+      {
+        "id": "result-json",
+        "path": "examples/sample_output/result.example.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "5dc1538ce0aeeda38e7dc9b61222e4ff1a7d1a158fd3989404fba0f40bd1c55b"
+      },
+      {
+        "id": "notes-md",
+        "path": "examples/sample_output/notes.example.md",
+        "type": "data",
+        "format": "txt",
+        "checksum_sha256": "0a9e1525755e388d5106e17053e6de7940a0662e6875cb4477ff66a894d658f9"
+      },
+      {
+        "id": "document-json",
+        "path": "examples/sample_output/document.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "5cb4423bc96e318a1764d434b8eaf8fbd25d839e6f9460cf57b63b7ff68242f2"
+      },
+      {
+        "id": "characterization-json",
+        "path": "characterization.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "e7beb8cf0425ba5d206da1c59b6e92525b68977fd65a657ea6e808179c1312e5"
+      },
+      {
+        "id": "result-sample",
+        "path": "execution/results/result.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "5dc1538ce0aeeda38e7dc9b61222e4ff1a7d1a158fd3989404fba0f40bd1c55b"
+      },
+      {
+        "id": "benchmark-json",
+        "path": "benchmark/results.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "87dfd07046256c75c97dfe987ec1fc067c53c715868a18f9e3f5acb9d2662270"
+      },
+      {
+        "id": "run-log",
+        "path": "execution/run.log",
+        "type": "log",
+        "format": "txt",
+        "checksum_sha256": "97dfbf26b4113764050183f9c82248be40ecfb75fe288fc9d0137f89bfef1936"
+      }
+    ]
+  },
+  "trace": {
+    "files": [
+      "trace/trace.jsonl"
+    ],
+    "step_count": 10
+  },
+  "expected_outputs": [
+    {
+      "name": "section_alignment",
+      "type": "data",
+      "produced_by": [
+        "result-json"
+      ],
+      "comparison_method": "json_diff",
+      "tolerance": 0.0
+    },
+    {
+      "name": "evidence_anchor_coverage",
+      "type": "data",
+      "produced_by": [
+        "result-json",
+        "notes-md"
+      ],
+      "comparison_method": "exact_match",
+      "tolerance": 0.0
+    },
+    {
+      "name": "paper_card_field_coverage",
+      "type": "data",
+      "produced_by": [
+        "result-json"
+      ],
+      "comparison_method": "custom"
+    },
+    {
+      "name": "contract_field_resolution",
+      "type": "data",
+      "produced_by": [
+        "result-json"
+      ],
+      "comparison_method": "json_diff",
+      "tolerance": 0.0
+    },
+    {
+      "name": "benchmark_anchor_coverage",
+      "type": "data",
+      "produced_by": [
+        "benchmark-json"
+      ],
+      "comparison_method": "custom"
+    }
+  ],
+  "handoff": {
+    "status": "complete",
+    "next_suggestion": "Run the Skill on the three fixed review cases; check qa.warnings for absent fields and confirm every section anchor points to the expected page.",
+    "next_owner_hint": {
+      "modality": "execution",
+      "suggested_role": "human-reviewer",
+      "rationale": "The challenge is human_review_only; the reviewer should check section alignment and anchor usability, not a numeric reproduction."
+    }
+  },
+  "characterization": {
+    "path": "characterization.json"
+  },
+  "data_sources": [
+    {
+      "name": "Synthetic two-column research fixture",
+      "path": "tests/sample_case/paper.pdf",
+      "license": "CC0-1.0",
+      "size_bytes": 7464
+    }
+  ]
+}

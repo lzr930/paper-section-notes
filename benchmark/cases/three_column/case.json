@@ -1,0 +1,14 @@
+{
+  "case_id": "bench-three",
+  "task": "Produce section-aligned structured notes for a three-column synthetic paper.",
+  "output_contract": [
+    "case_id",
+    "status",
+    "paper_card",
+    "sections",
+    "knowledge_points",
+    "notes_markdown",
+    "evidence",
+    "uncertainty"
+  ]
+}

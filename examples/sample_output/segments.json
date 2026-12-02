@@ -1,0 +1,694 @@
+[
+  {
+    "seg_id": "S001",
+    "block_id": "p1-b0004",
+    "type": "paragraph",
+    "text": "RESEARCH ARTICLE",
+    "page": 1,
+    "bbox": [
+      60.0,
+      43.4,
+      140.46,
+      54.39
+    ],
+    "section_id": "",
+    "section_title": "",
+    "section_path": "",
+    "level": 0,
+    "number": "",
+    "order": 0,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S002",
+    "block_id": "p1-b0000",
+    "type": "title",
+    "text": "Reading Order and Table Structure in Multi-Column Scientific PDFs",
+    "page": 1,
+    "bbox": [
+      151.44,
+      68.16,
+      443.83,
+      116.48
+    ],
+    "section_id": "",
+    "section_title": "",
+    "section_path": "",
+    "level": 0,
+    "number": "",
+    "order": 1,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S003",
+    "block_id": "p1-b0013",
+    "type": "authors",
+    "text": "A. Researcher, B. Coauthor and C. Writer",
+    "page": 1,
+    "bbox": [
+      209.57,
+      124.94,
+      385.7,
+      138.95
+    ],
+    "section_id": "",
+    "section_title": "",
+    "section_path": "",
+    "level": 0,
+    "number": "",
+    "order": 2,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S004",
+    "block_id": "p1-b0001",
+    "type": "affiliation",
+    "text": "Department of Measurement, Example University",
+    "page": 1,
+    "bbox": [
+      192.51,
+      138.94,
+      402.76,
+      152.95
+    ],
+    "section_id": "",
+    "section_title": "",
+    "section_path": "",
+    "level": 0,
+    "number": "",
+    "order": 3,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S005",
+    "block_id": "p1-b0005",
+    "type": "heading",
+    "text": "Abstract",
+    "page": 1,
+    "bbox": [
+      60.0,
+      167.56,
+      97.21,
+      181.41
+    ],
+    "section_id": "sec01",
+    "section_title": "Abstract",
+    "section_path": "1",
+    "level": 1,
+    "number": "",
+    "order": 4,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S006",
+    "block_id": "p1-b0002",
+    "type": "abstract",
+    "text": "We describe a parser that reconstructs reading order in two-column papers. The method detects column gutters from line geometry, keeps full-width elements as band boundaries, and rebuilds tables with merged header cells. On a test set of 120 articles it recovered 97.4% of paragraphs in the correct order. Keywords: reading order; table extraction; PDF; layout analysis",
+    "page": 1,
+    "bbox": [
+      60.0,
+      184.31,
+      511.23,
+      233.33
+    ],
+    "section_id": "sec01",
+    "section_title": "Abstract",
+    "section_path": "1",
+    "level": 0,
+    "number": "",
+    "order": 5,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S007",
+    "block_id": "p1-b0007",
+    "type": "heading",
+    "text": "1 Introduction",
+    "page": 1,
+    "bbox": [
+      60.0,
+      242.79,
+      131.24,
+      258.72
+    ],
+    "section_id": "sec02",
+    "section_title": "1 Introduction",
+    "section_path": "1",
+    "level": 1,
+    "number": "1",
+    "order": 6,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S008",
+    "block_id": "p1-b0008",
+    "type": "paragraph",
+    "text": "Scientific articles are usually typeset in two columns. A naive text extractor reads the content stream, which interleaves the columns line by line, so the resulting sentences are scrambled. The problem is not typographic but structural: the order of the words on the page differs from the order in the file.",
+    "page": 1,
+    "bbox": [
+      60.0,
+      260.3,
+      276.34,
+      332.97
+    ],
+    "section_id": "sec02",
+    "section_title": "1 Introduction",
+    "section_path": "1",
+    "level": 0,
+    "number": "",
+    "order": 7,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S009",
+    "block_id": "p1-b0009",
+    "type": "heading",
+    "text": "1.1 Why geometry matters",
+    "page": 1,
+    "bbox": [
+      60.0,
+      335.34,
+      178.97,
+      349.88
+    ],
+    "section_id": "sec03",
+    "section_title": "1.1 Why geometry matters",
+    "section_path": "1.1",
+    "level": 2,
+    "number": "1.1",
+    "order": 8,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S010",
+    "block_id": "p1-b0010",
+    "type": "paragraph",
+    "text": "A line belongs to a column because of where it sits, not because of when it was written. Once every line has a box, a gutter is a vertical strip that no narrow line crosses. Full-width titles and spanning figures interrupt the columns and therefore delimit reading bands.",
+    "page": 1,
+    "bbox": [
+      60.0,
+      350.8,
+      286.15,
+      411.47
+    ],
+    "section_id": "sec03",
+    "section_title": "1.1 Why geometry matters",
+    "section_path": "1.1",
+    "level": 0,
+    "number": "",
+    "order": 9,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S011",
+    "block_id": "p1-b0012",
+    "type": "caption",
+    "text": "Figure 1. Signal versus time for the test run.",
+    "page": 1,
+    "bbox": [
+      90.0,
+      555.47,
+      230.88,
+      566.14
+    ],
+    "section_id": "sec03",
+    "section_title": "1.1 Why geometry matters",
+    "section_path": "1.1",
+    "level": 0,
+    "number": "",
+    "order": 11,
+    "translatable": true,
+    "protected_tokens": [
+      "Figure 1"
+    ]
+  },
+  {
+    "seg_id": "S012",
+    "block_id": "p1-b0014",
+    "type": "caption",
+    "text": "Table 1. Recovery by layout type.",
+    "page": 1,
+    "bbox": [
+      308.64,
+      261.47,
+      417.29,
+      272.14
+    ],
+    "section_id": "sec03",
+    "section_title": "1.1 Why geometry matters",
+    "section_path": "1.1",
+    "level": 0,
+    "number": "",
+    "order": 12,
+    "translatable": true,
+    "protected_tokens": [
+      "Table 1"
+    ]
+  },
+  {
+    "seg_id": "S013",
+    "block_id": "p1-b0015",
+    "type": "heading",
+    "text": "2 Method",
+    "page": 1,
+    "bbox": [
+      308.64,
+      359.88,
+      355.59,
+      375.81
+    ],
+    "section_id": "sec04",
+    "section_title": "2 Method",
+    "section_path": "2",
+    "level": 1,
+    "number": "2",
+    "order": 13,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S014",
+    "block_id": "p1-b0016",
+    "type": "paragraph",
+    "text": "The pipeline has three stages. First, text lines and their bounding boxes are extracted. Second, gutters are found by projecting narrow lines onto the x axis. Third, paragraphs are assembled inside each column and ordered band by band.",
+    "page": 1,
+    "bbox": [
+      308.64,
+      377.39,
+      533.95,
+      438.06
+    ],
+    "section_id": "sec04",
+    "section_title": "2 Method",
+    "section_path": "2",
+    "level": 0,
+    "number": "",
+    "order": 14,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S019",
+    "block_id": "p1-b0003",
+    "type": "footnote",
+    "text": "1 Code and fixtures: https://example.org/pdfdoc. The fixture used in this paper is generated by tests/make_fixtures.py.",
+    "page": 1,
+    "bbox": [
+      60.0,
+      766.52,
+      390.9,
+      775.86
+    ],
+    "section_id": "sec04",
+    "section_title": "2 Method",
+    "section_path": "2",
+    "level": 0,
+    "number": "",
+    "order": 19,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S020",
+    "block_id": "p2-b0000",
+    "type": "heading",
+    "text": "2.1 Table reconstruction",
+    "page": 2,
+    "bbox": [
+      60.0,
+      57.99,
+      179.78,
+      73.92
+    ],
+    "section_id": "sec05",
+    "section_title": "2.1 Table reconstruction",
+    "section_path": "2.1",
+    "level": 2,
+    "number": "2.1",
+    "order": 20,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S021",
+    "block_id": "p2-b0001",
+    "type": "paragraph",
+    "text": "Ruling lines give the grid. When a cell box repeats across a row or a column, the cell spans that range. The parser stores the span explicitly rather than duplicating the text, so the Markdown and HTML views agree with the page.",
+    "page": 2,
+    "bbox": [
+      60.0,
+      75.5,
+      286.39,
+      124.17
+    ],
+    "section_id": "sec05",
+    "section_title": "2.1 Table reconstruction",
+    "section_path": "2.1",
+    "level": 0,
+    "number": "",
+    "order": 21,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S022",
+    "block_id": "p2-b0002",
+    "type": "paragraph",
+    "text": "Header rows are detected from ruling geometry and from the absence of numeric values in the first row. A repeated header at the top of the next page is dropped when a table continues.",
+    "page": 2,
+    "bbox": [
+      60.0,
+      129.5,
+      279.23,
+      178.17
+    ],
+    "section_id": "sec05",
+    "section_title": "2.1 Table reconstruction",
+    "section_path": "2.1",
+    "level": 0,
+    "number": "",
+    "order": 22,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S023",
+    "block_id": "p2-b0003",
+    "type": "caption",
+    "text": "Table 2. Measurement results by treatment group.",
+    "page": 2,
+    "bbox": [
+      60.0,
+      259.47,
+      219.53,
+      270.14
+    ],
+    "section_id": "sec05",
+    "section_title": "2.1 Table reconstruction",
+    "section_path": "2.1",
+    "level": 0,
+    "number": "",
+    "order": 23,
+    "translatable": true,
+    "protected_tokens": [
+      "Table 2"
+    ]
+  },
+  {
+    "seg_id": "S024",
+    "block_id": "p2-b0004",
+    "type": "paragraph",
+    "text": "Table 2 reports the outcome. The high-dose group has the largest mean, 19.2 units, with a standard deviation of 2.0. The control group mean is 12.4.",
+    "page": 2,
+    "bbox": [
+      60.0,
+      441.89,
+      279.52,
+      478.56
+    ],
+    "section_id": "sec05",
+    "section_title": "2.1 Table reconstruction",
+    "section_path": "2.1",
+    "level": 0,
+    "number": "",
+    "order": 24,
+    "translatable": true,
+    "protected_tokens": [
+      "Table 2"
+    ]
+  },
+  {
+    "seg_id": "S025",
+    "block_id": "p2-b0005",
+    "type": "heading",
+    "text": "2.2 Formula handling",
+    "page": 2,
+    "bbox": [
+      60.0,
+      480.93,
+      157.15,
+      495.47
+    ],
+    "section_id": "sec06",
+    "section_title": "2.2 Formula handling",
+    "section_path": "2.2",
+    "level": 2,
+    "number": "2.2",
+    "order": 25,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S026",
+    "block_id": "p2-b0006",
+    "type": "paragraph",
+    "text": "Display formulas are recognised by their isolation, their centring and their equation number. Superscripts and subscripts are rebuilt from span offsets.",
+    "page": 2,
+    "bbox": [
+      60.0,
+      496.39,
+      272.14,
+      533.06
+    ],
+    "section_id": "sec06",
+    "section_title": "2.2 Formula handling",
+    "section_path": "2.2",
+    "level": 0,
+    "number": "",
+    "order": 26,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S027",
+    "block_id": "p2-b0008",
+    "type": "paragraph",
+    "text": "Here sigma is the stress, F the applied force and A the cross-sectional area. The equation number is kept as a field, not as part of the formula text.",
+    "page": 2,
+    "bbox": [
+      308.64,
+      574.39,
+      513.9,
+      611.06
+    ],
+    "section_id": "sec06",
+    "section_title": "2.2 Formula handling",
+    "section_path": "2.2",
+    "level": 0,
+    "number": "",
+    "order": 28,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S028",
+    "block_id": "p2-b0009",
+    "type": "heading",
+    "text": "3 Results",
+    "page": 2,
+    "bbox": [
+      308.64,
+      612.38,
+      353.04,
+      628.31
+    ],
+    "section_id": "sec07",
+    "section_title": "3 Results",
+    "section_path": "3",
+    "level": 1,
+    "number": "3",
+    "order": 29,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S029",
+    "block_id": "p2-b0010",
+    "type": "paragraph",
+    "text": "Across the 120 articles, 97.4% of paragraphs were placed in the correct order. The remaining errors were concentrated in pages with a spanning figure and a short heading in the gutter.",
+    "page": 2,
+    "bbox": [
+      308.64,
+      629.89,
+      527.07,
+      678.56
+    ],
+    "section_id": "sec07",
+    "section_title": "3 Results",
+    "section_path": "3",
+    "level": 0,
+    "number": "",
+    "order": 30,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S030",
+    "block_id": "p3-b0000",
+    "type": "heading",
+    "text": "References",
+    "page": 3,
+    "bbox": [
+      60.0,
+      57.99,
+      113.64,
+      73.92
+    ],
+    "section_id": "sec08",
+    "section_title": "References",
+    "section_path": "5",
+    "level": 1,
+    "number": "",
+    "order": 31,
+    "translatable": true,
+    "protected_tokens": []
+  },
+  {
+    "seg_id": "S031",
+    "block_id": "p3-b0001",
+    "type": "reference",
+    "text": "[1] Smith, J. and Doe, A. (2024). Reading order recovery for two-column PDFs. Journal of Document Analysis, 12(3), 44-59. doi:10.1234/jda.2024.0044",
+    "page": 3,
+    "bbox": [
+      60.0,
+      76.65,
+      482.5,
+      98.06
+    ],
+    "section_id": "sec08",
+    "section_title": "References",
+    "section_path": "5",
+    "level": 0,
+    "number": "",
+    "order": 32,
+    "translatable": false,
+    "protected_tokens": [
+      "[1]"
+    ]
+  },
+  {
+    "seg_id": "S032",
+    "block_id": "p3-b0002",
+    "type": "reference",
+    "text": "[2] Lee, K. (2023). Table structure recognition with merged cells. In Proceedings of the Conference on Document Engineering, pages 101-110.",
+    "page": 3,
+    "bbox": [
+      60.0,
+      102.05,
+      509.06,
+      123.46
+    ],
+    "section_id": "sec08",
+    "section_title": "References",
+    "section_path": "5",
+    "level": 0,
+    "number": "",
+    "order": 33,
+    "translatable": false,
+    "protected_tokens": [
+      "[2]"
+    ]
+  },
+  {
+    "seg_id": "S033",
+    "block_id": "p3-b0003",
+    "type": "reference",
+    "text": "[3] Wang, L. and Zhang, Y. (2022). A geometric approach to column detection. arXiv:2201.01234.",
+    "page": 3,
+    "bbox": [
+      60.0,
+      127.45,
+      393.37,
+      138.66
+    ],
+    "section_id": "sec08",
+    "section_title": "References",
+    "section_path": "5",
+    "level": 0,
+    "number": "",
+    "order": 34,
+    "translatable": false,
+    "protected_tokens": [
+      "[3]"
+    ]
+  },
+  {
+    "seg_id": "S034",
+    "block_id": "p3-b0004",
+    "type": "reference",
+    "text": "[4] Garcia, M. (2021). Evaluating OCR on scanned scientific articles. Digital Scholarship Quarterly, 8(2), 1-18.",
+    "page": 3,
+    "bbox": [
+      60.0,
+      142.65,
+      434.9,
+      153.86
+    ],
+    "section_id": "sec08",
+    "section_title": "References",
+    "section_path": "5",
+    "level": 0,
+    "number": "",
+    "order": 35,
+    "translatable": false,
+    "protected_tokens": [
+      "[4]"
+    ]
+  },
+  {
+    "seg_id": "S035",
+    "block_id": "p3-b0005",
+    "type": "reference",
+    "text": "[5] Chen, R. (2020). Section hierarchy extraction from scholarly PDFs. Technical Report TR-2020-07, Example University.",
+    "page": 3,
+    "bbox": [
+      60.0,
+      157.85,
+      476.67,
+      169.06
+    ],
+    "section_id": "sec08",
+    "section_title": "References",
+    "section_path": "5",
+    "level": 0,
+    "number": "",
+    "order": 36,
+    "translatable": false,
+    "protected_tokens": [
+      "[5]"
+    ]
+  },
+  {
+    "seg_id": "S036",
+    "block_id": "p3-b0006",
+    "type": "reference",
+    "text": "[6] Novak, P. and Ivanova, S. (2019). Symbols and formulas in born-digital documents. Journal of Typography, 5(1), 22-40.",
+    "page": 3,
+    "bbox": [
+      60.0,
+      173.05,
+      478.09,
+      184.26
+    ],
+    "section_id": "sec08",
+    "section_title": "References",
+    "section_path": "5",
+    "level": 0,
+    "number": "",
+    "order": 37,
+    "translatable": false,
+    "protected_tokens": [
+      "[6]"
+    ]
+  }
+]

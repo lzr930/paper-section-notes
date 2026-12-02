@@ -1,0 +1,125 @@
+{
+  "title": "Reading Order and Table Structure in Multi-Column Scientific PDFs",
+  "authors": "A. Researcher, B. Coauthor and C. Writer",
+  "year": "",
+  "venue": "unspecified",
+  "doi": "",
+  "research_question": "We describe a parser that reconstructs reading order in two-column papers.",
+  "data": "On a test set of 120 articles it recovered 97.4% of paragraphs in the correct order.",
+  "methods": "The pipeline has three stages. First, text lines and their bounding boxes are extracted. Second, gutters are found by projecting narrow lines onto the x axis.",
+  "findings": "Across the 120 articles, 97.4% of paragraphs were placed in the correct order. The remaining errors were concentrated in pages with a spanning figure and a short heading in the gutter.",
+  "limitations": "No explicit limitation statement was found in the parsed sections.",
+  "keywords": [
+    "reading",
+    "order",
+    "structure",
+    "multi-column",
+    "scientific",
+    "pdfs",
+    "parser",
+    "reconstructs"
+  ],
+  "abstract_summary": "We describe a parser that reconstructs reading order in two-column papers. The method detects column gutters from line geometry, keeps full-width elements as band boundaries, and rebuilds tables with merged header cells. On a test set of 120 articles it recovered 97.4% of paragraphs in the correct order.",
+  "field_evidence": {
+    "research_question": [
+      {
+        "seg_id": "S006",
+        "block_id": "p1-b0002",
+        "page": 1,
+        "bbox": [
+          60.0,
+          184.31,
+          511.23,
+          233.33
+        ],
+        "section_id": "sec01",
+        "quote": "We describe a parser that reconstructs reading order in two-column papers."
+      }
+    ],
+    "data": [
+      {
+        "seg_id": "S006",
+        "block_id": "p1-b0002",
+        "page": 1,
+        "bbox": [
+          60.0,
+          184.31,
+          511.23,
+          233.33
+        ],
+        "section_id": "sec01",
+        "quote": "On a test set of 120 articles it recovered 97.4% of paragraphs in the correct order."
+      }
+    ],
+    "methods": [
+      {
+        "seg_id": "S014",
+        "block_id": "p1-b0016",
+        "page": 1,
+        "bbox": [
+          308.64,
+          377.39,
+          533.95,
+          438.06
+        ],
+        "section_id": "sec04",
+        "quote": "The pipeline has three stages."
+      },
+      {
+        "seg_id": "S014",
+        "block_id": "p1-b0016",
+        "page": 1,
+        "bbox": [
+          308.64,
+          377.39,
+          533.95,
+          438.06
+        ],
+        "section_id": "sec04",
+        "quote": "First, text lines and their bounding boxes are extracted."
+      },
+      {
+        "seg_id": "S014",
+        "block_id": "p1-b0016",
+        "page": 1,
+        "bbox": [
+          308.64,
+          377.39,
+          533.95,
+          438.06
+        ],
+        "section_id": "sec04",
+        "quote": "Second, gutters are found by projecting narrow lines onto the x axis."
+      }
+    ],
+    "findings": [
+      {
+        "seg_id": "S029",
+        "block_id": "p2-b0010",
+        "page": 2,
+        "bbox": [
+          308.64,
+          629.89,
+          527.07,
+          678.56
+        ],
+        "section_id": "sec07",
+        "quote": "Across the 120 articles, 97.4% of paragraphs were placed in the correct order."
+      },
+      {
+        "seg_id": "S029",
+        "block_id": "p2-b0010",
+        "page": 2,
+        "bbox": [
+          308.64,
+          629.89,
+          527.07,
+          678.56
+        ],
+        "section_id": "sec07",
+        "quote": "The remaining errors were concentrated in pages with a spanning figure and a short heading in the gutter."
+      }
+    ],
+    "limitations": []
+  }
+}

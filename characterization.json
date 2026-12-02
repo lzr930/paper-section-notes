@@ -1,0 +1,113 @@
+{
+  "deviations_from_paper": [
+    {
+      "target": "section_alignment",
+      "metric": "json_diff",
+      "actual_value": "8 parsed sections in paper order; Abstract first, References last",
+      "reference_value": "8 parsed sections in paper order; Abstract first, References last",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "result-json",
+      "explanation": "sections[].section_id follows the parser's section_id; the order was checked against outline.json."
+    },
+    {
+      "target": "evidence_anchor_coverage",
+      "metric": "exact_match",
+      "actual_value": "8/8 sections with at least one page/bbox anchor; 26/26 evidence quotes found in the parsed segments",
+      "reference_value": "8/8 sections with at least one page/bbox anchor; 26/26 evidence quotes found in the parsed segments",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "result-json",
+      "explanation": "Every section evidence item and knowledge-point anchor has page, bbox, seg_id and a quote that is a substring of the source segment."
+    },
+    {
+      "target": "paper_card_field_coverage",
+      "metric": "custom",
+      "actual_value": "4/4 key fields populated on the sample: research_question, data, methods, findings",
+      "reference_value": "4/4 key fields populated on the sample: research_question, data, methods, findings",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "result-json",
+      "explanation": "Fields are extractive. limitations is explicitly reported as absent because the sample has no limitations section."
+    },
+    {
+      "target": "contract_field_resolution",
+      "metric": "json_diff",
+      "actual_value": "8/8 requested fields resolved, 0 unresolved",
+      "reference_value": "8/8 requested fields resolved, 0 unresolved",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "result-json",
+      "explanation": "_contract_resolution.fields lists the request and _contract_resolution.unresolved is empty."
+    },
+    {
+      "target": "benchmark_anchor_coverage",
+      "metric": "custom",
+      "actual_value": "1.0 mean anchor coverage across 3 bundled cases",
+      "reference_value": "1.0 mean anchor coverage across 3 bundled cases",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "benchmark-json",
+      "explanation": "Two-column and three-column cases are success; the single-column case has no detected sections and is partial, but its two knowledge-point anchors are valid."
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "section_detection",
+      "outcome_metric": "sections_with_evidence",
+      "range": "headings present vs. absent",
+      "outcome_range": "8/8 on the two-column fixture; 0 sections on the single-column fixture, correctly reported as partial"
+    },
+    {
+      "param": "summary_sentence_limit",
+      "outcome_metric": "summary_length",
+      "range": "3..4 extractive sentences",
+      "outcome_range": "keeps short sections readable; longer method sections keep the first, second and third stage sentences in order"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "page_count",
+      "min": 1,
+      "max": 3,
+      "unit": "pages",
+      "tested": true
+    },
+    {
+      "param": "column_count",
+      "min": 1,
+      "max": 3,
+      "unit": "columns",
+      "tested": true
+    },
+    {
+      "param": "ocr_dpi",
+      "min": 200,
+      "max": 400,
+      "unit": "dpi",
+      "tested": false
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "input directory has no PDF",
+      "symptom": "status=failed, result.json still written, uncertainty contains parse_failed",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "PDF has text but no detected section headings",
+      "symptom": "status=partial, sections=[], knowledge points may still be extractable; warning no_sections_detected",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "paper never states a limitation",
+      "symptom": "limitations says so explicitly; warning limitations_were_not_explicitly_stated; no invented limitation",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "requested output_contract field has no canonical equivalent",
+      "symptom": "field is present as null and listed in _contract_resolution.unresolved",
+      "evidence_trace": "trace/trace.jsonl"
+    }
+  ]
+}

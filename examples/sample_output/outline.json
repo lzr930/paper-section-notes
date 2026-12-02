@@ -1,0 +1,90 @@
+[
+  {
+    "id": "sec01",
+    "title": "Abstract",
+    "level": 1,
+    "page_start": 1,
+    "page_end": 1,
+    "block_id": "p1-b0005",
+    "path": "1"
+  },
+  {
+    "id": "sec02",
+    "title": "1 Introduction",
+    "level": 1,
+    "page_start": 1,
+    "page_end": 1,
+    "block_id": "p1-b0007",
+    "path": "1",
+    "number": "1",
+    "children": [
+      "sec03"
+    ]
+  },
+  {
+    "id": "sec03",
+    "title": "1.1 Why geometry matters",
+    "level": 2,
+    "page_start": 1,
+    "page_end": 1,
+    "block_id": "p1-b0009",
+    "path": "1.1",
+    "number": "1.1",
+    "parent_id": "sec02"
+  },
+  {
+    "id": "sec04",
+    "title": "2 Method",
+    "level": 1,
+    "page_start": 1,
+    "page_end": 1,
+    "block_id": "p1-b0015",
+    "path": "2",
+    "number": "2",
+    "children": [
+      "sec05",
+      "sec06"
+    ]
+  },
+  {
+    "id": "sec05",
+    "title": "2.1 Table reconstruction",
+    "level": 2,
+    "page_start": 2,
+    "page_end": 2,
+    "block_id": "p2-b0000",
+    "path": "2.1",
+    "number": "2.1",
+    "parent_id": "sec04"
+  },
+  {
+    "id": "sec06",
+    "title": "2.2 Formula handling",
+    "level": 2,
+    "page_start": 2,
+    "page_end": 2,
+    "block_id": "p2-b0005",
+    "path": "2.2",
+    "number": "2.2",
+    "parent_id": "sec04"
+  },
+  {
+    "id": "sec07",
+    "title": "3 Results",
+    "level": 1,
+    "page_start": 2,
+    "page_end": 3,
+    "block_id": "p2-b0009",
+    "path": "3",
+    "number": "3"
+  },
+  {
+    "id": "sec08",
+    "title": "References",
+    "level": 1,
+    "page_start": 3,
+    "page_end": 3,
+    "block_id": "p3-b0000",
+    "path": "5"
+  }
+]
